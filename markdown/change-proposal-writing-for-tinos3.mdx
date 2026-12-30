@@ -1,0 +1,195 @@
+# How to write a change proposal for Tinos3
+
+When developing Tinos3, there are situations where a change is significant enough that it should be discussed and approved before implementation begins.
+
+This is where change proposals come in.
+
+A change proposal describes a planned change to Tinos3, its purpose, its expected scope, and how it should be approached. It gives contributors an opportunity to discuss architectural decisions and requirements before development starts.
+
+This guide explains how to write a change proposal for Tinos3, using existing proposals as examples.
+
+## 1. Start with a clear title
+
+The title should communicate what the proposal is about.
+
+For example:
+
+- `Proposal: Complete UI Architecture Rewrite for Tinos3`
+- `Proposal: User Management System`
+
+Avoid titles that are too generic, such as `New Feature` or `System Improvements`.
+
+A contributor should be able to understand the general purpose of the proposal without opening it.
+
+## 2. Explain the purpose of the proposal
+
+Start with a short summary explaining what you want to introduce or change.
+
+This section should answer three questions:
+
+- What are you proposing?
+- What is the intended result?
+- Why does this change matter to Tinos3?
+
+For example, issue [#77](https://github.com/Tin-Systems-Platform/Tinos3/issues/77) proposes a complete rewrite of the graphical interface using Aura.UI.
+
+Rather than immediately discussing implementation, it first establishes the overall goal: creating a more maintainable and extensible foundation for the graphical environment.
+
+This gives reviewers the context they need before reading the technical details.
+
+## 3. Explain the motivation
+
+A proposal should explain why the change is necessary or beneficial.
+
+Describe the limitations of the current implementation, problems that need solving, or opportunities that the proposed change introduces.
+
+For example, the UI rewrite proposal explains that Tinos3 is growing and that the existing UI architecture may become increasingly difficult to maintain as new functionality is introduced.
+
+You don't need to invent problems to justify a proposal. If the change is primarily intended to introduce new functionality, explain what that functionality enables.
+
+## 4. Define the proposed scope
+
+This is one of the most important parts of a proposal.
+
+Describe what the change is expected to cover. Divide larger proposals into sections so that individual responsibilities and requirements are easier to understand.
+
+For example, issue #77 divides the UI rewrite into several areas:
+
+- Aura.UI integration
+- UI architecture
+- Rendering and component systems
+- Desktop environment
+- Window and application management
+- Developer experience
+
+On the other hand, issue [#70](https://github.com/Tin-Systems-Platform/Tinos3/issues/70) uses a simpler structure for user management:
+
+- Authentication
+- User data
+- Permissions and access control
+
+The amount of detail should depend on the size and complexity of the proposed change.
+
+A small feature doesn't need the same level of documentation as a major architectural rewrite.
+
+## 5. Consider compatibility and dependencies
+
+Think about how the proposed change affects existing functionality and other parts of Tinos3.
+
+Some useful questions include:
+
+- Does this introduce breaking changes?
+- Does existing functionality need to be migrated?
+- Are other components affected?
+- Does this proposal depend on another proposal or implementation?
+
+Issue #77 provides a good example of compatibility considerations. It explains that existing desktop functionality should be migrated or explicitly deferred, while internal API compatibility is not a primary requirement.
+
+Issue #70 provides an example of a dependency. Its implementation depends on the UI architecture proposal in issue #77.
+
+If a proposal depends on another change, make that dependency explicit. Link the relevant issue and explain why it is required.
+
+## 6. Describe the implementation strategy (when appropriate)
+
+For larger changes, it can be useful to describe how the work should be approached.
+
+This doesn't mean writing the implementation yourself or specifying every class and method.
+
+Instead, identify major development stages and any important architectural decisions that should guide implementation.
+
+Issue #77 does this by dividing the rewrite into stages, starting with evaluating Aura.UI and ending with testing and documentation.
+
+For smaller proposals, this section may not be necessary. Avoid adding unnecessary implementation details when the requirements are already clear.
+
+## 7. Define acceptance criteria
+
+Acceptance criteria describe what needs to be completed before the proposed change can be considered finished.
+
+They should be clear enough that contributors can use them to evaluate implementation progress.
+
+For example, issue #77 includes criteria such as:
+
+- Aura.UI is successfully integrated into Tinos3.
+- The new UI architecture is implemented.
+- Core rendering and component systems are operational.
+- Existing essential desktop functionality has been migrated or explicitly deferred.
+- The new implementation has been tested.
+
+Use checkboxes where appropriate so that progress can be tracked directly in the issue.
+
+Not every proposal needs an extensive checklist, but larger changes benefit significantly from one.
+
+## 8. Describe the expected outcome
+
+Finish by summarizing what the proposed change should accomplish.
+
+This should reinforce the overall goal without repeating every section of the proposal.
+
+For example, the UI rewrite proposal explains that the result should be a substantially redesigned internal UI implementation that provides a stronger foundation for future development.
+
+The expected outcome should describe the result, not make promises about implementation details that haven't been decided yet.
+
+---
+
+## Suggested proposal structure
+
+The following is a general template you can use when creating a change proposal.
+
+```markdown
+# Proposal: [Name of the proposed change]
+
+**Target milestone:** [Milestone, if applicable]
+**Type:** [Feature / Architectural change / Other]
+
+## Summary
+
+Describe the proposed change and its intended purpose.
+
+## Motivation
+
+Explain why this change is needed and what problems
+or limitations it addresses.
+
+## Proposed Scope
+
+Describe the functionality and areas affected.
+
+### 1. [Area or component]
+
+- Requirement
+- Requirement
+
+### 2. [Area or component]
+
+- Requirement
+- Requirement
+
+## Compatibility and Dependencies
+
+Describe potential breaking changes, migration requirements
+and dependencies on other proposals.
+
+## Implementation Strategy
+
+Describe the suggested implementation stages, if applicable.
+
+## Acceptance Criteria
+
+- [ ] Requirement completed
+- [ ] Requirement completed
+- [ ] Testing completed
+
+## Expected Outcome
+
+Describe what the completed change should accomplish.
+```
+
+You don't have to use every section. Adapt the structure to the complexity of your proposal.
+
+## Final notes
+
+A good change proposal should provide enough information for contributors to understand and evaluate the proposed change without unnecessarily restricting implementation.
+
+Remember that a proposal is not an implementation plan written in stone. Requirements and technical decisions can evolve during development, and the proposal should provide a foundation for that discussion.
+
+When in doubt, prioritize clarity, explain your reasoning, and make the intended scope explicit.

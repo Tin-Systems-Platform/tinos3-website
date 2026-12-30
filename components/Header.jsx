@@ -35,6 +35,12 @@ const Header = () => {
                 Tutorials
             </button>
           </Link>   
+
+          <Link rel="stylesheet" href="/help" >
+            <button className="bg-blue-500 hover:bg-blue-700 text-white font-bold px-4 rounded ml-3 w-20">
+                Help
+            </button>
+          </Link>   
         </div>
 
     </div>
