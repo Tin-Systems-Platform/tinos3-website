@@ -25,3 +25,48 @@ body {
   color: var(--foreground);
   font-family: var(--font-site), sans-serif;
 }
+
+@keyframes proposal-backdrop-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes proposal-backdrop-out {
+  from { opacity: 1; }
+  to { opacity: 0; }
+}
+
+@keyframes proposal-panel-in {
+  from { opacity: 0; transform: translateY(0.5rem) scale(0.98); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes proposal-panel-out {
+  from { opacity: 1; transform: translateY(0) scale(1); }
+  to { opacity: 0; transform: translateY(0.5rem) scale(0.98); }
+}
+
+.proposal-modal-backdrop {
+  animation: proposal-backdrop-in 180ms ease-out both;
+}
+
+.proposal-modal-panel {
+  animation: proposal-panel-in 180ms ease-out both;
+}
+
+.proposal-modal-backdrop-closing {
+  animation: proposal-backdrop-out 160ms ease-in both;
+}
+
+.proposal-modal-panel-closing {
+  animation: proposal-panel-out 160ms ease-in both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .proposal-modal-backdrop,
+  .proposal-modal-panel,
+  .proposal-modal-backdrop-closing,
+  .proposal-modal-panel-closing {
+    animation-duration: 1ms;
+  }
+}
