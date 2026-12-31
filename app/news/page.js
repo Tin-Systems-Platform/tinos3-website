@@ -25,7 +25,8 @@ async function getLocalPosts() {
 }
 
 async function getGithubPosts() {
-  if (!process.env.GITHUB_ACCESS_TOKEN) return [];
+  const githubToken = process.env.GITHUB_ACCESS_TOKEN || process.env.GH_API_ACCESS_KEY;
+  if (!githubToken) return [];
   
   const query = `
     query {
@@ -47,15 +48,15 @@ async function getGithubPosts() {
   `;
 
   try {
-    const response = await axios.post('https://api.github.com/graphql?{Date.now()}', { query }, {
+    const response = await axios.post('https://api.github.com/graphql', { query }, {
       headers: {
-        Authorization: `Bearer ${process.env.GITHUB_ACCESS_TOKEN}`,
+        Authorization: `Bearer ${githubToken}`,
         'Content-Type': 'application/json',
         'User-Agent': 'Tinos3-App'
       }
     });
     
-   return (response.data.data.repository.discussions.nodes || [])
+   return (response.data.data?.repository?.discussions?.nodes || [])
   .filter(node => node.category?.slug === 'announcements')
   .map(node => ({
     slug: node.id,
@@ -99,6 +100,22 @@ export default async function NewsIndex() {
             </div>
           </Link>
         ))}
+        {allPosts.length === 0 && (
+          <div className="rounded-xl border border-zinc-800 bg-zinc-900/50 p-6">
+            <p className="font-semibold text-zinc-200">No news posts are available right now.</p>
+            <p className="mt-2 text-sm text-zinc-400">
+              Browse project announcements on{' '}
+              <a
+                href="https://github.com/Tin-Systems-Platform/Tinos3/discussions/categories/announcements"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="font-semibold text-cyan-300 underline underline-offset-4 hover:text-cyan-200"
+              >
+                GitHub
+              </a>.
+            </p>
+          </div>
+        )}
       </div>
     </div>
   );

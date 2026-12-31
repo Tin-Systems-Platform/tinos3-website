@@ -8,6 +8,9 @@ import axios from 'axios';
 import { marked } from 'marked'; 
 
 async function getGithubDiscussion(discussionId) {
+  const githubToken = process.env.GITHUB_ACCESS_TOKEN || process.env.GH_API_ACCESS_KEY;
+  if (!githubToken) return null;
+
   const query = `
     query($id: ID!) {
       node(id: $id) {
@@ -22,14 +25,14 @@ async function getGithubDiscussion(discussionId) {
 
   try {
     const response = await axios.post(
-      'https://api.github.com/graphql?{Date.now()}',
+      'https://api.github.com/graphql',
       { 
         query, 
         variables: { id: decodeURIComponent(discussionId) } 
       },
       {
         headers: {
-          Authorization: `Bearer ${process.env.GITHUB_ACCESS_TOKEN}`,
+          Authorization: `Bearer ${githubToken}`,
           'Content-Type': 'application/json',
           'User-Agent': 'Tinos3-App',
         },
