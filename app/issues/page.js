@@ -5,7 +5,7 @@ import path from 'path';
 import matter from 'gray-matter';
 import Link from 'next/link';
 import axios from 'axios';
-import { getApprovedProposalForIssue } from '@/lib/proposals';
+import { getProposalForIssue } from '@/lib/proposals';
 
 async function getGithubPosts() {
   if (!process.env.GITHUB_ACCESS_TOKEN) return [];
@@ -78,7 +78,7 @@ export default async function NewsIndex() {
       <h1 className="text-3xl font-bold mb-8">Tinos OS Devlogs & News</h1>
       <div className="space-y-6">
         {allPosts.map((post) => {
-          const proposal = getApprovedProposalForIssue(post.number);
+          const proposal = getProposalForIssue(post.number);
 
           return (
             <article key={post.slug} className="p-6 rounded-lg bg-zinc-900 border border-zinc-800 hover:border-zinc-700 transition">
@@ -97,7 +97,7 @@ export default async function NewsIndex() {
                   href={`/proposals?proposal=${encodeURIComponent(proposal.id)}`}
                   className="mt-4 inline-block text-sm font-medium text-blue-400 underline underline-offset-4 hover:text-blue-300"
                 >
-                  View approved proposal: {proposal.id}
+                  View proposal: {proposal.id}
                 </Link>
               )}
             </article>
