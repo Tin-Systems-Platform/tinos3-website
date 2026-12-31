@@ -1,63 +1,43 @@
 export const dynamic = 'force-dynamic';
 
-import fs from 'fs';
-import path from 'path';
-import matter from 'gray-matter';
 import Link from 'next/link';
 import axios from 'axios';
 import { getProposalForIssue } from '@/lib/proposals';
 
 async function getGithubPosts() {
-  if (!process.env.GITHUB_ACCESS_TOKEN) return [];
-  
- const query = `
-  query {
-    repository(owner: "Tin-Systems-Platform", name: "Tinos3") {
-      issues(
-        first: 20
-        states: OPEN
-        orderBy: {field: CREATED_AT, direction: DESC}
-      ) {
-        nodes {
-          id
-          number
-          title
-          bodyText
-          createdAt
-          updatedAt
-          state
-          url
-          labels(first: 10) {
-            nodes {
-              name
-            }
-          }
-        }
-      }
-    }
-  }
-`;
-
   try {
-    const response = await axios.post('https://api.github.com/graphql?{Date.now()}', { query }, {
+    const response = await axios.get(
+      'https://api.github.com/repos/Tin-Systems-Platform/Tinos3/issues',
+      {
+        params: {
+          state: 'open',
+          per_page: 20,
+          sort: 'created',
+          direction: 'desc',
+        },
       headers: {
-        Authorization: `Bearer ${process.env.GITHUB_ACCESS_TOKEN}`,
-        'Content-Type': 'application/json',
+        ...(process.env.GITHUB_ACCESS_TOKEN && {
+          Authorization: `Bearer ${process.env.GITHUB_ACCESS_TOKEN}`,
+        }),
+        Accept: 'application/vnd.github+json',
         'User-Agent': 'Tinos3-App'
       }
-    });
+      }
+    );
     
-   return (response.data.data.repository.issues.nodes || [])
+   return (response.data || [])
+    // GitHub's issues endpoint also includes pull requests.
+    .filter(node => !node.pull_request)
     .map(node => ({
         slug: node.number.toString(),
         number: node.number,
         title: node.title,
-        date: new Date(node.createdAt),
-        updatedAt: new Date(node.updatedAt),
-        summary: node.bodyText,
-        state: node.state,
-        url: node.url,
-        labels: node.labels.nodes.map(label => label.name),
+        date: new Date(node.created_at),
+        updatedAt: new Date(node.updated_at),
+        summary: node.body || '',
+        state: node.state.toUpperCase(),
+        url: node.html_url,
+        labels: (node.labels || []).map(label => label.name),
         source: 'GitHub'
     }));
     } catch (e) {
@@ -107,6 +87,22 @@ export default async function NewsIndex() {
             </article>
           );
         })}
+        {allPosts.length === 0 && (
+          <div className="rounded-xl border border-zinc-800 bg-zinc-900/50 p-6">
+            <p className="font-semibold text-zinc-200">No open issues are available right now.</p>
+            <p className="mt-2 text-sm text-zinc-400">
+              You can also view the current issue list on{' '}
+              <a
+                href="https://github.com/Tin-Systems-Platform/Tinos3/issues"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="font-semibold text-cyan-300 underline underline-offset-4 hover:text-cyan-200"
+              >
+                GitHub
+              </a>.
+            </p>
+          </div>
+        )}
       </div>
     </div>
   );
