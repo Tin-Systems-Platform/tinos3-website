@@ -8,12 +8,12 @@ export default function NewsLayout({ children }) {
       <Header />
       
       {/* Itse uutissisältö (oli se sitten asynkroninen lista tai yksittäinen sivu) */}
-      <main className="flex-grow container mx-auto px-4 py-8">
+      <main className="mx-auto w-full max-w-6xl flex-grow px-5 pb-16 pt-28 sm:px-8 sm:pt-32">
         {children}
       </main>
       
       {/* Yhteinen Footer uutissivuille */}
-      <Footer />
+      <footer className="border-t border-zinc-800 px-5 py-6 text-zinc-500 sm:px-8"><div className="mx-auto max-w-6xl"><Footer /></div></footer>
     </div>
   );
 }
