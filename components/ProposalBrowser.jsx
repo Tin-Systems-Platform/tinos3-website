@@ -37,7 +37,7 @@ export default function ProposalBrowser({ proposals, initialProposalId = null })
 
     return (
         <>
-            <div className="grid grid-cols-1 gap-6 not-prose md:grid-cols-2 lg:grid-cols-3">
+            <div className="grid grid-cols-1 gap-3 md:grid-cols-2 lg:grid-cols-3">
                 {proposals.map((proposal) => (
                     <ProposalCard
                         key={proposal.id}

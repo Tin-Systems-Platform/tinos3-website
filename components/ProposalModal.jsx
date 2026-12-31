@@ -45,12 +45,12 @@ export default function ProposalModal({ proposal, closing, onClose }) {
                     type="button"
                     onClick={onClose}
                     aria-label="Close proposal"
-                    className="absolute right-4 top-4 rounded p-2 text-2xl leading-none text-zinc-300 transition hover:bg-zinc-800 hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-blue-400"
+                    className="absolute right-4 top-4 rounded-lg p-2 text-2xl leading-none text-zinc-300 transition hover:bg-zinc-800 hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-cyan-300"
                 >
                     X
                 </button>
 
-                <p className="mb-2 pr-12 text-sm font-semibold text-blue-400">{proposal.id}</p>
+                <p className="mb-2 pr-12 font-mono text-sm font-semibold text-cyan-200">{proposal.id}</p>
                 <h2 id="proposal-modal-title" className="mb-5 pr-12 text-2xl font-bold sm:text-3xl">
                     {proposal.title}
                 </h2>
@@ -76,7 +76,7 @@ export default function ProposalModal({ proposal, closing, onClose }) {
                                 href={proposal.githubUrl}
                                 target="_blank"
                                 rel="noopener noreferrer"
-                                className="text-blue-400 underline underline-offset-4 hover:text-blue-300"
+                                className="text-cyan-300 underline underline-offset-4 hover:text-cyan-200"
                             >
                                 View linked issue
                             </a>

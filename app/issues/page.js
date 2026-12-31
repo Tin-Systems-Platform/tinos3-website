@@ -74,20 +74,24 @@ export default async function NewsIndex() {
   const allPosts = [...githubPosts].sort((a, b) => b.date - a.date);
 
   return (
-    <div className="max-w-4xl mx-auto px-4 py-12 text-white">
-      <h1 className="text-3xl font-bold mb-8">Tinos OS Devlogs & News</h1>
-      <div className="space-y-6">
+    <div className="max-w-5xl">
+      <header className="mb-10 max-w-3xl">
+        <p className="mb-3 text-xs font-bold uppercase tracking-[0.22em] text-lime-300">Community backlog</p>
+        <h1 className="text-4xl font-bold tracking-tight text-white sm:text-5xl">Open issues</h1>
+        <p className="mt-4 leading-7 text-zinc-400">Follow bug reports, ideas, and active work from the project repository.</p>
+      </header>
+      <div className="space-y-3">
         {allPosts.map((post) => {
           const proposal = getProposalForIssue(post.number);
 
           return (
-            <article key={post.slug} className="p-6 rounded-lg bg-zinc-900 border border-zinc-800 hover:border-zinc-700 transition">
+            <article key={post.slug} className="rounded-xl border border-zinc-800 bg-zinc-900/50 p-5 transition hover:border-zinc-600 hover:bg-zinc-900 sm:p-6">
               <div className="flex justify-between items-center mb-2">
                 <span className="text-xs text-zinc-500">{post.date.toLocaleDateString('fi-FI')}</span>
                 <span className="text-[10px] px-2 py-0.5 rounded bg-zinc-800 text-zinc-400 border border-zinc-700">{post.source}</span>
               </div>
               <h2 className="text-xl font-semibold mt-1 mb-2">
-                <Link href={`/issues/${post.slug}`} className="hover:text-blue-400">
+                <Link href={`/issues/${post.slug}`} className="text-white hover:text-cyan-200">
                   {post.title}
                 </Link>
               </h2>
@@ -95,7 +99,7 @@ export default async function NewsIndex() {
               {proposal && (
                 <Link
                   href={`/proposals?proposal=${encodeURIComponent(proposal.id)}`}
-                  className="mt-4 inline-block text-sm font-medium text-blue-400 underline underline-offset-4 hover:text-blue-300"
+                  className="mt-4 inline-block text-sm font-semibold text-cyan-300 underline underline-offset-4 hover:text-cyan-200"
                 >
                   View proposal: {proposal.id}
                 </Link>

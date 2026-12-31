@@ -1,5 +1,4 @@
-import Header from "@/components/Header";
-import Footer from "@/components/Footer";
+import { PageFrame, PageHeading } from "@/components/PageFrame";
 import ProposalBrowser from "@/components/ProposalBrowser";
 import { proposals } from "@/lib/proposals";
 
@@ -11,16 +10,9 @@ export default async function ProposalsPage({ searchParams }) {
         : null;
 
     return (
-        <>
-        <Header />
-
-        <main className="prose prose-invert max-w-none mx-auto pt-24 pb-8">
-            <h1>Approved Proposals</h1>
-
-            <ProposalBrowser proposals={proposals} initialProposalId={initialProposalId} />
-        </main>
-
-        <Footer />
-        </>
+        <PageFrame>
+          <PageHeading eyebrow="Project direction" title="Approved proposals" description="Explore the ideas and planned changes shaping Tinos3." />
+          <ProposalBrowser proposals={proposals} initialProposalId={initialProposalId} />
+        </PageFrame>
     );
 }

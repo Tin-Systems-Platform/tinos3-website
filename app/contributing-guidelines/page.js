@@ -1,17 +1,10 @@
 import React from 'react'
 import ContributingGuidelines from "@/markdown/contributing-guidelines.mdx"
-import Header from "@/components/Header"
-import Footer from "@/components/Footer"
+import { PageFrame, proseClassName } from "@/components/PageFrame"
 
 const page = () => {
   return (
-    <div className="prose prose-invert max-w-none">
-        <Header />
-        <main className="pt-16">
-            <ContributingGuidelines />
-        </main>
-        <Footer />
-    </div>
+    <PageFrame><article className={proseClassName}><ContributingGuidelines /></article></PageFrame>
   )
 }
 
